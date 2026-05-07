@@ -8,18 +8,20 @@ import Features from "@/components/layout/Features";
 import News from "@/components/layout/News";
 import Contact from "@/components/layout/Contact";
 import FloatingActions from "@/components/layout/FloatingActions";
+import CallToAction from "@/components/layout/CallToAction";
 
 export default function Home() {
   return (
     <main className="relative">
       <Header />
       <Hero />
-      <Features />
       <About />
+      <Features />
       <Services />
       <Products />
       <News />
       <Contact />
+      <CallToAction />
       <Footer />
       <FloatingActions />
     </main>

@@ -39,24 +39,40 @@ const Header = () => {
     >
       <div className="max-w-[1400px] mx-auto px-8 flex items-center justify-between">
         
-        <Link href="/" className="relative z-50 shrink-0 py-1">
+        <Link href="/" className={`relative z-50 shrink-0 ${isScrolled ? '' : 'py-1'}`}>
           <div className={`
             relative transition-all duration-700 overflow-hidden flex items-center justify-center
-            ${isScrolled ? 'w-32 h-14 bg-primary rounded-2xl' : 'w-20 h-20 md:w-24 md:h-24 bg-primary rounded-full'}
+            ${isScrolled 
+              ? 'w-32 h-14 rounded-2xl' 
+              : 'w-20 h-20 md:w-24 md:h-24 bg-primary rounded-full'
+            }
           `}>
-            <div className={`transition-all duration-700 relative z-10 ${isScrolled ? 'h-[70%] w-[85%]' : 'h-[80%] w-[80%]'}`}>
+            {isScrolled ? (
               <Image 
-                src={isScrolled ? "/logo-luna.png" : "/luna-logo.png"} 
+                src="/logo-luna.png" 
                 alt="Luna Spa Logo" 
                 fill
                 priority
-                sizes={isScrolled ? "128px" : "120px"}
-                className={`object-contain transition-all duration-700 brightness-0 invert`}
+                sizes="128px"
+                className="object-contain"
               />
-            </div>
-            <div className={`absolute inset-0 z-20 pointer-events-none overflow-hidden transition-all duration-700 ${isScrolled ? 'rounded-2xl' : 'rounded-full'}`}>
-              <div className="shine" />
-            </div>
+            ) : (
+              <>
+                <div className="transition-all duration-700 relative z-10 h-[80%] w-[80%]">
+                  <Image 
+                    src="/luna-logo.png" 
+                    alt="Luna Spa Logo" 
+                    fill
+                    priority
+                    sizes="120px"
+                    className="object-contain transition-all duration-700 brightness-0 invert"
+                  />
+                </div>
+                <div className="absolute inset-0 z-20 pointer-events-none overflow-hidden transition-all duration-700 rounded-full">
+                  <div className="shine" />
+                </div>
+              </>
+            )}
           </div>
         </Link>
 

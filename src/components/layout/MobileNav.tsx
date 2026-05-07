@@ -3,8 +3,9 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { X, Phone, MapPin, ChevronRight } from 'lucide-react';
+import { X, Phone, MapPin, ChevronRight, MessageCircle } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { FacebookIcon, InstagramIcon } from './SocialIcons';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -19,13 +20,13 @@ const MobileNav = ({ isOpen, onClose, navLinks }: MobileNavProps) => {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
+          {/* Backdrop with premium blur */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-secondary/40 backdrop-blur-sm z-[190] lg:hidden"
+            className="fixed inset-0 bg-secondary/60 backdrop-blur-md z-[190] lg:hidden"
           />
 
           {/* Sidebar */}
@@ -34,79 +35,100 @@ const MobileNav = ({ isOpen, onClose, navLinks }: MobileNavProps) => {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed inset-y-0 left-0 w-[90vw] max-w-[320px] bg-white z-[200] lg:hidden flex flex-col shadow-xl rounded-r-[50px] overflow-hidden"
+            className="fixed inset-y-0 left-0 w-[85vw] max-w-[320px] bg-white z-[200] lg:hidden flex flex-col shadow-2xl rounded-r-[40px] overflow-hidden"
           >
-            {/* Header in Mobile Menu */}
-            <div className="p-8 pb-4 flex justify-between items-center">
-              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-                <Image   src="/logo-luna.png"  alt="Logo" width={32} height={32} className="brightness-0 invert" />
+            {/* Header: Logo & Close */}
+            <div className="p-8 pb-10 flex justify-between items-center bg-white relative">
+              <div className="relative w-28 h-12">
+                <Image 
+                  src="/logo-luna.png" 
+                  alt="Luna Spa Logo" 
+                  fill
+                  className="object-contain"
+                />
               </div>
               <button 
                 onClick={onClose} 
-                className="w-10 h-10 bg-beige rounded-full flex items-center justify-center text-secondary hover:bg-primary hover:text-white transition-all"
+                className="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-secondary hover:bg-primary hover:text-white transition-all shadow-sm"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-8 py-6">
-              <div className="mb-10">
-                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-secondary/30">Menu Navigation</span>
+            <div className="flex-1 overflow-y-auto px-8 py-2">
+              <div className="mb-8">
+                <span className="text-[9px] font-bold uppercase tracking-[0.4em] text-secondary/30">Danh mục menu</span>
               </div>
               
-              <nav className="flex flex-col gap-2">
-                {navLinks.map((link) => {
+              <nav className="flex flex-col gap-1">
+                {navLinks.map((link, idx) => {
                   const isActive = pathname === link.href;
                   return (
-                    <Link 
-                      key={link.name} 
-                      href={link.href} 
-                      onClick={onClose}
-                      className={`flex items-center justify-between p-4 rounded-3xl transition-all duration-500 ${
-                        isActive 
-                          ? 'bg-primary text-white shadow-lg translate-x-2' 
-                          : 'text-secondary hover:bg-beige/50'
-                      }`}
+                    <motion.div
+                      key={link.name}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 + idx * 0.05 }}
                     >
-                      <span className="text-xl font-lora italic font-medium">{link.name}</span>
-                      {isActive && <ChevronRight size={18} />}
-                    </Link>
+                      <Link 
+                        href={link.href} 
+                        onClick={onClose}
+                        className={`flex items-center justify-between py-4 border-b border-gray-50 transition-all duration-300 ${
+                          isActive ? 'text-primary' : 'text-secondary/80 hover:text-primary'
+                        }`}
+                      >
+                        <span className={`text-[13px] font-bold uppercase tracking-[0.2em] ${isActive ? 'translate-x-2' : ''} transition-transform`}>
+                          {link.name}
+                        </span>
+                        {isActive && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                      </Link>
+                    </motion.div>
                   );
                 })}
               </nav>
 
-              <div className="mt-16 pt-10 border-t border-gray-100 flex flex-col gap-8">
+              <div className="mt-12 pt-10 border-t border-gray-50 flex flex-col gap-6">
                 <div className="flex items-center gap-4 group">
-                  <div className="w-10 h-10 bg-beige rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                    <Phone size={18} />
+                  <div className="w-9 h-9 bg-surface rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <Phone size={14} />
                   </div>
                   <div>
-                    <p className="text-[8px] uppercase tracking-widest font-bold text-secondary/30">Hotline</p>
-                    <p className="text-sm font-bold text-secondary">0372 139 539</p>
+                    <p className="text-[8px] uppercase tracking-widest font-bold text-secondary/30 mb-0.5">Hotline hỗ trợ</p>
+                    <p className="text-xs font-bold text-secondary">0372 139 539</p>
                   </div>
                 </div>
                 
                 <div className="flex items-center gap-4 group">
-                  <div className="w-10 h-10 bg-beige rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                    <MapPin size={18} />
+                  <div className="w-9 h-9 bg-surface rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <MapPin size={14} />
                   </div>
                   <div>
-                    <p className="text-[8px] uppercase tracking-widest font-bold text-secondary/30">Location</p>
-                    <p className="text-[11px] text-secondary/60 leading-tight">Phước Bửu, Xuyên Mộc</p>
+                    <p className="text-[8px] uppercase tracking-widest font-bold text-secondary/30 mb-0.5">Địa chỉ</p>
+                    <p className="text-[10px] text-secondary/60 leading-tight">Phước Bửu, Xuyên Mộc, BR-VT</p>
                   </div>
                 </div>
               </div>
+
+              {/* Socials inside menu */}
+              <div className="flex gap-4 mt-10">
+                {[FacebookIcon, InstagramIcon, MessageCircle].map((Icon, i) => (
+                  <a key={i} href="#" className="w-8 h-8 rounded-lg border border-secondary/5 flex items-center justify-center text-secondary/40 hover:bg-secondary hover:text-white transition-all">
+                    <Icon size={14} strokeWidth={1.5} />
+                  </a>
+                ))}
+              </div>
             </div>
 
-            {/* Bottom Section */}
-            <div className="p-8 bg-beige/30 border-t border-white/20">
+            {/* Premium Bottom Action */}
+            <div className="p-8 bg-surface/30 mt-auto">
               <Link 
                 href="/lien-he" 
                 onClick={onClose}
-                className="w-full bg-secondary text-white py-5 rounded-2xl text-[10px] font-bold uppercase tracking-[0.3em] flex items-center justify-center gap-3 hover:bg-primary transition-colors"
+                className="btn-primary w-full py-5 text-[9px] flex items-center justify-center gap-3 shadow-premium"
               >
-                Đặt lịch tư vấn
+                Đặt lịch tư vấn ngay
               </Link>
+              <p className="text-[8px] text-center text-secondary/30 mt-4 uppercase tracking-widest font-bold">Luna Spa Xuyên Mộc &copy; 2024</p>
             </div>
           </motion.div>
         </>

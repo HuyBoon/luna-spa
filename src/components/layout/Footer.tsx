@@ -5,7 +5,7 @@ import { FacebookIcon, InstagramIcon, YoutubeIcon } from './SocialIcons';
 
 const Footer = () => {
   return (
-    <footer className="bg-footer text-white pt-32 pb-12 relative overflow-hidden">
+    <footer className="bg-footer text-white pt-48 pb-12 relative overflow-hidden">
       {/* Massive Decorative Background Text */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-[0.02]">
         <span className="text-[25vw] font-black uppercase tracking-tighter leading-none text-white">LUNA</span>
